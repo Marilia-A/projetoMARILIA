@@ -3,7 +3,7 @@
 Diário do que foi feito no software, blocos de correções, decisões e pendências.
 Atualizado a cada etapa. (Itens de texto do TCC ficam no checklist pessoal; aqui só aparecem quando dependem do software.)
 
-Última atualização: **21/11/2026**
+Última atualização: **01/12/2026**
 
 ---
 
@@ -144,6 +144,14 @@ Regra das tags: **v1.0 nunca muda** (main original). As demais acompanham os blo
   - concluir: o clique é assíncrono (cliques repetidos ignorados); abre uma janela "Roteiro concluído!" com o robô comemorando, a mensagem "Parabéns por concluir o roteiro “nome”! Mandou bem!" e as conquistas novas, se houver. Ao apertar OK o aluno volta sozinho para a lista de roteiros (com conquista nova, também há "Ver conquistas");
   - testado **na janela** (Flet no navegador, API local com SQLite): rodapé nas páginas do meio e na última; clique duplo gerou 1 pedido de conclusão; janela com conquista (Primeiro Circuito, Explorador) e sem conquista (Semáforo); OK volta à lista com o roteiro marcado "Concluído"; roteiro já concluído e professor sem o botão. A resposta real da IA não foi testada aqui (sem chave do Groq no ambiente): conferir no app com a nuvem.
 
+### 30/11 e 01/12/2026
+- **Revisão do texto do TCC** a partir das anotações do orientador (PDF `TCC_MariliaAlmeidaRosaPereira_REV_ALADIR`, 41 anotações) e de uma análise completa do texto. Todos os capítulos, resumo, abstract, siglas, `main.tex` e `references.bib` revisados; detalhes no documento de alterações entregue à autora (fora do repositório). Versão final conferida: `TCC_Marilia_4.pdf` (96 páginas, 44 referências, nenhuma citação pendente). Banca: Aladir Ferreira da Silva Júnior (orientador), Leizer Fernandes Moraes e Gustavo de Assis Costa.
+- **Print `11_tutor` refeito** (Figura 9 do cap. 6) com o rodapé do Bloco 22: Flet rodando no navegador ligado à **API do Render**, conta AnaTester, roteiro Botão que Acende o LED, nível moderado, 2560 × 1600. Fica 1 pergunta a mais no histórico da AnaTester ("Por que o botão precisa de um resistor?"); o roteiro continua em andamento (não foi concluído).
+- **Bloco 22 confirmado na nuvem**: a resposta real do Groq começou com "Oi!" neutro, sem chamar a aluna pelo nome.
+- **Limites do plano gratuito do Groq** (modelo `openai/gpt-oss-120b`): 30 requisições/min, 1.000/dia, 8.000 tokens/min e 200.000 tokens/dia, por conta. Instruções + roteiro somam ~1.000 a 1.250 tokens de entrada (medido no código); com a resposta, 1.500 a 2.500 tokens por pergunta, ou seja, 3 a 5 perguntas/min e 80 a 130/dia. Texto do TCC (2.5, 6.3 e cap. 7) diz que turma inteira exige plano pago ou outro provedor.
+- Texto do TCC agora descreve o que o app faz hoje: botão "Concluir roteiro" na última página com mensagem de parabéns, regra de privacidade do tutor, rede local como cenário previsto **ainda não testado em laboratório**, provedor de IA escolhido pela variável `IA_PROVEDOR`.
+- **Próximo passo (01/12)**: revisão final do código.
+
 ---
 
 ## Como trabalhamos (vale para todas as sessões)
@@ -264,12 +272,17 @@ Revisão de 15/11 do PR #18 (Bloco 12) e do Bloco 13 (PR #19); nenhum erro de c�
 - ⚪ **Print 22 cortado**: a seção "Perguntas ao tutor" só mostra o título.
 
 ### Trabalhos futuros anotados (para o cap. 7)
-- [ ] **Vídeos nos roteiros** (sugestão do orientador, 21/11): permitir colocar vídeos ou links de vídeo nos roteiros e nas etapas, no mesmo esquema do envio de imagens. Sugestão de frase para o cap. 7, junto da lista que já cita imagens curadas e versão web: "a inclusão de vídeos nos roteiros, por arquivo ou por link, da mesma forma que as imagens".
+- [x] (30/11) **Vídeos nos roteiros** (sugestão do orientador, 21/11) incluídos no cap. 7 como trabalho futuro, junto do teste em rede local em laboratório e de um provedor de IA com limites para turmas inteiras.
 
 ### Para conferir depois do Bloco 22
-- [ ] Print `11_tutor` (figura do cap. 6) mostra o "Avançar" na última página: refazer no Windows com o rodapé novo (sem "Avançar", com "Concluir roteiro" no centro).
-- [ ] Opcional no 6.2 (uma frase): depois de concluir, o aplicativo mostra uma mensagem de parabéns e volta à lista de roteiros. O texto atual ("o aluno pode marcar o roteiro como concluído") continua correto sem isso.
+- [x] (30/11) Print `11_tutor` refeito com o rodapé novo (Flet no navegador + API do Render) e substituído no TCC.
+- [x] (30/11) 6.2 descreve o "Concluir roteiro" e a mensagem de parabéns.
+- [x] (30/11) Tutor sem nome do aluno confirmado na nuvem com a conta AnaTester.
 - [ ] Gerar o `.exe` novo (versão 1.7.0 no `gerar_executavel.bat`) e testar com as contas AnaTester/BrunoTester e uma conta com outro nome (tutor não deve chamar ninguém pelo nome).
+
+### Revisão final do código (agendada para 01/12)
+- [ ] Revisar back e front no `main` atual (Bloco 22 incluído), com atenção aos pontos já anotados: cliques que ainda travam a janela (salvar, buscar, concluir, montar a tela de roteiros), contraste das cores, LED a 0,5 s × `delay(1000)` no balão, "8 ano" sem º, dashboard com muitas consultas por aluno, progresso sem restrição de unicidade.
+- [ ] Conferir se o código continua batendo com o texto do TCC (JWT de 8 h, limite de login 5/20 em 15 min, pergunta de 500 caracteres, 3 tentativas no tutor, senha mínima de 6, 5 roteiros, 12 termos, 3 conquistas).
 
 ### Melhorias opcionais
 - [ ] Dashboard com menos consultas por aluno
