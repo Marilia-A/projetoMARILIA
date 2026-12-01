@@ -1,0 +1,315 @@
+\documentclass[12pt]{article}
+\usepackage[brazilian]{babel}
+\makeatletter
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\makeatother
+\usepackage[a4paper,
+top=3cm,
+bottom=2cm,
+left=3cm,
+right=2cm,
+marginparwidth=1.5cm,
+headsep=1.25cm,
+headheight=3cm]{geometry}
+\usepackage[colorlinks=true, allcolors=black]{hyperref}
+\usepackage{amsmath}
+\usepackage{etoolbox}
+\usepackage{caption}
+\captionsetup{
+    labelsep=endash
+}
+\usepackage{indentfirst}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usepackage{fancyhdr}
+\renewcommand{\headrulewidth}{0pt}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+% Recuo do parágrafo (TAB de 1,25 cm)
+\setlength{\parindent}{1.25cm}
+\usepackage{siunitx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{url}
+\usepackage{longtable}
+\usepackage{makecell}
+\usepackage[normalem]{ulem}
+\useunder{\uline}{\ul}{}
+\usepackage{tikz}
+\usepackage{graphicx, xcolor}
+\linespread{1.5}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{rotating}
+% Impede que figuras "passem" de um ponto do texto (\FloatBarrier)
+% e que uma figura saia antes da seção a que pertence
+\usepackage[section]{placeins}
+
+%%%%%%%%%%%%%%%%%%%%%% PADRONIZAÇÃO DOS TÍTULOS %%%%%%%%%%%%%%%%%%%%%%
+\usepackage{titlesec}
+
+% Comando padrão para títulos
+\newcommand{\TituloPadrao}[1]{%
+    \fontsize{12pt}{14pt}\selectfont
+    \bfseries
+    \MakeUppercase{#1}
+}
+
+% Section (1º nível) → MAIÚSCULO
+\titleformat{\section}
+{\normalfont\bfseries\fontsize{12pt}{14pt}\selectfont}
+{\thesection}{1em}{\MakeUppercase}
+
+% Subsection (2º nível) → normal
+\titleformat{\subsection}
+{\normalfont\bfseries\fontsize{12pt}{14pt}\selectfont}
+{\thesubsection}{1em}{}
+
+% Subsubsection (3º nível) → normal
+\titleformat{\subsubsection}
+{\normalfont\bfseries\fontsize{12pt}{14pt}\selectfont}
+{\thesubsubsection}{1em}{}
+
+%%%%%%%%%%%%%%%%%%%%%% SUMÁRIO / LISTAS %%%%%%%%%%%%%%%%%%%%%%
+\usepackage{tocloft}
+
+\newcommand{\tituloCentralizado}[1]{
+    \begin{center}
+        {\fontsize{12pt}{14pt}\selectfont
+        \bfseries
+        \MakeUppercase{#1}}
+    \end{center}
+    \vspace{0.5cm}
+}
+
+%%%%%%%%%%%%%%%%%%%%%% SUMÁRIO / LISTAS PADRONIZADOS %%%%%%%%%%%%%%%%%%%%%%
+
+% Nome dos títulos
+\renewcommand{\listfigurename}{LISTA DE FIGURAS}
+\renewcommand{\listtablename}{LISTA DE TABELAS}
+
+% LISTA DE FIGURAS
+\renewcommand{\cftloftitlefont}{
+    \hfill
+    \centering
+    \fontsize{12pt}{14pt}\selectfont
+    \bfseries
+    \MakeUppercase
+}
+\renewcommand{\cftafterloftitle}{\hfill}
+
+% LISTA DE FIGURAS → "Figura 1 -"
+\renewcommand{\cftfigpresnum}{Figura\ }
+\renewcommand{\cftfigaftersnum}{ -\ }
+\setlength{\cftfignumwidth}{2.5cm}
+
+% LISTA DE TABELAS
+\renewcommand{\cftlottitlefont}{
+    \hfill
+    \centering
+    \fontsize{12pt}{14pt}\selectfont
+    \bfseries
+    \MakeUppercase
+}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+% LISTA DE TABELAS → "Tabela 1 -"
+\renewcommand{\cfttabpresnum}{Tabela\ }
+\renewcommand{\cfttabaftersnum}{ -\ }
+\setlength{\cfttabnumwidth}{2cm}
+
+%%%%%%%%%%%%%%%%%%%%%%ABNT%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[
+alf,
+abnt-repeated-title-omit=yes,
+abnt-emphasize=bf,
+abnt-etal-list=0
+]{abntex2cite}
+\makeatletter
+\patchcmd{\ABNTEXcitename}{et al.}{\textit{et al.}}{}{}
+\renewcommand{\url}[1]{#1}
+\makeatother
+
+%\citebrackets()
+%%%%%%%%%%%%%%%%%%%%%%ABNT%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CAPA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagenumbering{gobble}
+
+    \begin{center}
+        {\textbf{INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE GOIÁS}}
+
+        {\textbf{DEPARTAMENTO DE ÁREAS ACADÊMICAS DO CÂMPUS JATAÍ}}
+
+        {\textbf{CURSO SUPERIOR DE TECNOLOGIA EM ANÁLISE E DESENVOLVIMENTO DE SISTEMAS}}
+        \vspace*{1cm}
+
+        \includegraphics[width=1\linewidth]{Figuras/logo.jpg}\\[1cm]
+
+        {\textbf{MARILIA: APLICATIVO PARA SUPORTE AO ALUNO NO APRENDIZADO E APLICAÇÃO DE ROBÓTICA NO ENSINO BÁSICO}}\\[3cm]
+
+        {\textbf{Marília Almeida Rosa Pereira}}\\[6cm]
+
+        {Jataí, dezembro de 2026.}
+    \end{center}
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CONTRA CAPA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    \pagenumbering{arabic}
+    \begin{center}
+        {\textbf{INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE GOIÁS}}
+
+        {\textbf{DEPARTAMENTO DE ÁREAS ACADÊMICAS DO CÂMPUS JATAÍ}}
+
+        {\textbf{CURSO SUPERIOR DE TECNOLOGIA EM ANÁLISE E DESENVOLVIMENTO DE SISTEMAS}}
+        \vspace*{1cm}
+
+        \includegraphics[width=1\linewidth]{Figuras/logo.jpg}\\[1cm]
+
+        {\textbf{MARILIA: APLICATIVO PARA SUPORTE AO ALUNO NO APRENDIZADO E APLICAÇÃO DE ROBÓTICA NO ENSINO BÁSICO}}\\[1cm]
+
+        \begin{flushright}
+            \begin{minipage}{0.55\textwidth}
+            \singlespacing
+            {Trabalho de Conclusão de Curso apresentado ao Instituto Federal de Goiás - Câmpus Jataí como um dos pré-requisitos necessários para aprovação no Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas.}\\[1cm]
+            \end{minipage}
+
+            \begin{minipage}{0.55\textwidth}
+            {\raggedleft {\textbf{Marília Almeida Rosa Pereira}}\\
+            Orientador: Dr. Aladir Ferreira da Silva Júnior\par}
+            \end{minipage}
+        \end{flushright}
+        \vspace*{3cm}
+
+        {Jataí, dezembro de 2026.}
+    \end{center}
+\thispagestyle{empty}
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% FOLHA DE APROVAÇÃO %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    \begin{center}
+        {\textbf{MARÍLIA ALMEIDA ROSA PEREIRA}}\\[1.5cm]
+
+        {\textbf{MARILIA: APLICATIVO PARA SUPORTE AO ALUNO NO APRENDIZADO E APLICAÇÃO DE ROBÓTICA NO ENSINO BÁSICO}}\\
+        [1.5cm]
+
+        \begin{flushright}
+            \begin{minipage}{0.55\textwidth}
+            \singlespacing
+            {Trabalho de Conclusão de Curso apresentado ao Instituto Federal de Goiás - Câmpus Jataí como um dos pré-requisitos necessários para aprovação no Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas.}
+            \end{minipage}
+        \end{flushright}
+        \vspace*{1cm}
+
+        \singlespacing
+        Trabalho aprovado em \rule{1cm}{0.4pt} de \rule{3.5cm}{0.4pt} de 2026.\\[1cm]
+
+        {\textbf{BANCA EXAMINADORA}}\\[1.5cm]
+
+        \rule{8cm}{0.4pt}\\
+        Prof. Aladir Ferreira da Silva Júnior, Doutor\\
+        Instituto Federal de Goiás, Câmpus Jataí\\
+        Orientador\\[1.5cm]
+
+        \rule{8cm}{0.4pt}\\
+        Prof. Leizer Fernandes Moraes, Doutor\\
+        Instituto Federal de Goiás, Câmpus Jataí\\[1.5cm]
+
+        \rule{8cm}{0.4pt}\\
+        Prof. Gustavo de Assis Costa, Doutor\\
+        Instituto Federal de Goiás, Câmpus Jataí
+
+    \end{center}
+\thispagestyle{empty}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% AGRADECIMENTOS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{center}
+    {\textbf{AGRADECIMENTOS}}
+\end{center}
+
+Agradeço primeiramente aos meus pais, Lásaro Flávio e Mariza, que sempre me incentivaram a crescer e lutar pelos meus objetivos.
+
+Ao meu orientador, Prof. Dr. Aladir, pela paciência, disponibilidade, ensinamentos e por guiar com excelência essa jornada acadêmica.
+
+Aos meus amigos, pelas perspectivas positivas e o incentivo mútuo.
+
+A todos que, direta ou indiretamente, contribuíram para a concretização desta etapa, o meu muito obrigada.
+
+\thispagestyle{empty}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% EPÍGRAFE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace*{17cm}
+\begin{flushright}
+    \begin{minipage}{0.5\textwidth}
+        {“Tudo o que você fez até agora servirá como base para quem você se tornará”.\\
+        Violet Evergarden}
+    \end{minipage}
+\end{flushright}
+ \thispagestyle{empty}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% RESUMO %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{00_Resumo}
+\thispagestyle{empty}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ABSTRACT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{00_Abstract}
+\thispagestyle{empty}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LISTA DE FIGURAS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\listoffigures
+\thispagestyle{empty}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LISTA DE TABELAS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\listoftables
+\thispagestyle{empty}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%% LISTA ABREVIATURAS E SIGLAS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{00_Abreviatura}
+\thispagestyle{empty}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SUMÁRIO %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tituloCentralizado{Sumário}
+
+\vspace{-1.5cm}
+
+\begingroup
+\renewcommand{\contentsname}{}
+\tableofcontents
+\endgroup
+
+\thispagestyle{empty}
+
+\input{01_Introducao}
+
+\input{02_Fundamentao}
+
+\input{03_Metodologia}
+
+\input{00_Trabalhos}
+
+\input{04_Desenvolvimento}
+
+\input{05_Implementao}
+
+\input{06_Consideraes}
+
+\newpage
+\addcontentsline{toc}{section}{REFERÊNCIAS}
+\bibliographystyle{abntex2-alf-custom}
+\bibliography{references}
+
+\end{document}
