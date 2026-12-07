@@ -30,6 +30,7 @@ Atualizado a cada etapa. (Itens de texto do TCC ficam no checklist pessoal; aqui
 | v1.4 | `65cb8cf` | Blocos 10 e 11 – visual infantil + usuários de demonstração. **Guarda o visual de antes do Bloco 12.** |
 | v1.5 | `bf08d62` | Bloco 12 – telas de gerenciamento no tema, rodapé fixo no roteiro e robôs interativos (PR #18) |
 | v1.6 | `9a8f1b4` | Blocos 15 a 17 – login e tutor assíncronos, aviso de espera no login, `gerar_executavel.bat` com dois cliques, executável 1.6.0 (PRs #21 a #23) |
+| v1.7 | `f1e6750` | Blocos 22 e 23 – tutor sem nome do aluno, "Concluir roteiro" com parabéns, `gerar_executavel.bat` corrigido (`>nul`), executável 1.7.0 |
 
 Regra das tags: **v1.0 nunca muda** (main original). As demais acompanham os blocos já mesclados no `main`.
 
@@ -285,7 +286,7 @@ Revisão de 15/11 do PR #18 (Bloco 12) e do Bloco 13 (PR #19); nenhum erro de c�
 - 🟠 Primeiro acesso levou ~37 s: o ping do GitHub Actions está rodando só a cada ~6 h (o GitHub atrasa agendamentos de 10 min). No dia da banca, abrir o app (ou o endereço da API no navegador) uns 5 minutos antes.
 - ✅ Teste local da API (SQLite, usuários de teste): login dos três perfis, roteiros, glossário, progresso, conquistas, turmas, painel e permissão do aluno funcionando.
 - 🔴 `gerar_executavel.bat` usava `>/dev/null` (jeito do Linux); no Windows isso faz o script dizer "Nao encontrei o comando flet" mesmo com o flet instalado → trocado por `>nul`. Versão do executável passou para 1.7.0.
-- Branches e tags conferidos: tags v1.0 a v1.6 no lugar certo e todas no `main`; nenhum commit de IA no `main`. O registro de 30/11 e 01/12 tinha ficado só num branch `claude/...` e foi trazido para este bloco. Os branches `claude/...` serão apagados. Falta a tag `v1.7` (depois do merge) e o `.exe` novo.
+- Branches e tags conferidos: tags v1.0 a v1.6 no lugar certo e todas no `main`; nenhum commit de IA no `main`. O registro de 30/11 e 01/12 tinha ficado só num branch `claude/...` e foi trazido para este bloco. Os branches `claude/...` serão apagados. Tag `v1.7` em `f1e6750` (merge do Bloco 23) conferida no GitHub (07/12). Falta o `.exe` novo.
 
 ### Revisão final do código (agendada para 01/12)
 - [ ] Revisar back e front no `main` atual (Bloco 22 incluído), com atenção aos pontos já anotados: cliques que ainda travam a janela (salvar, buscar, concluir, montar a tela de roteiros), contraste das cores, LED a 0,5 s × `delay(1000)` no balão, "8 ano" sem º, dashboard com muitas consultas por aluno, progresso sem restrição de unicidade.
