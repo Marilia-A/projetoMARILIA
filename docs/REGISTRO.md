@@ -153,6 +153,16 @@ Regra das tags: **v1.0 nunca muda** (main original). As demais acompanham os blo
 - Texto do TCC agora descreve o que o app faz hoje: botão "Concluir roteiro" na última página com mensagem de parabéns, regra de privacidade do tutor, rede local como cenário previsto **ainda não testado em laboratório**, provedor de IA escolhido pela variável `IA_PROVEDOR`.
 - **Próximo passo (01/12)**: revisão final do código.
 
+### 07/12/2026 – versão do texto enviada à banca
+- **Enviada à banca na terça, 01/12**: `TCC_MariliaAlmeidaRosaPereira_1.pdf` (95 páginas, A4, gerado em 01/12 às 22h27 UTC). Banca: 11/12, 19h.
+- Comparada com uma nova compilação da autora, de 07/12 (`TCC_Marilia_1.pdf`): **texto idêntico linha a linha**, as 95 páginas idênticas na imagem e as 18 imagens internas iguais. Só muda a data de criação dentro do arquivo. O `TCC_Marilia_4.pdf` (96 páginas) citado acima foi uma versão de trabalho, e não a enviada.
+- Revisão do texto em 07/12: os números batem com o código (token de 8 h, login 5/20 em 15 min, pergunta de 500 caracteres, 3 tentativas no tutor, senha mínima de 6, 5 roteiros, 12 termos, 3 conquistas), as 44 referências são todas citadas e o print `11_tutor` já é o do Bloco 22.
+- Pontos pequenos que ficaram na versão enviada (para a versão final depois da banca, se for o caso):
+  - legenda da Figura 9 diz "Tutora de IA", e o texto diz "tutor de IA" (o app se apresenta como "a tutora do MARILIA");
+  - sigla SEMLIC na lista, mas não usada no texto;
+  - Figura 10 mostra "Progresso — 8 ano" (sem º);
+  - referência Lu e Zhang (arXiv) sem "Acesso em:".
+
 ---
 
 ## Como trabalhamos (vale para todas as sessões)
