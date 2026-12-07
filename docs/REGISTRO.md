@@ -12,7 +12,7 @@ Atualizado a cada etapa. (Itens de texto do TCC ficam no checklist pessoal; aqui
 **Todo o conteúdo do repositório é de autoria exclusiva da autora.**
 - Commits, merges e tags: somente `Marilia-A <mariliaalmeidarosa01@gmail.com>`.
 - Sem coautores, sem rodapés ou assinaturas automáticas em commits, PRs ou comentários.
-- Branches sempre com o nome do bloco (ex.: `bloco-10-visual`).
+- Branches sempre com o nome do bloco (ex.: `bloco-10-visual`). Nunca usar o branch `claude/...` que o ambiente sugere: criar o branch do bloco antes do primeiro commit.
 - Merge feito pelo computador da autora (`git merge --no-ff` + push), não pelo botão do site, para o committer também ser a autora.
 - Antes de cada push: conferir `git log --format='%an <%ae>%n%b'`. Depois de criar/editar PR: conferir a descrição.
 
@@ -269,7 +269,14 @@ Revisão de 15/11 do PR #18 (Bloco 12) e do Bloco 13 (PR #19); nenhum erro de c�
 ### Para conferir depois do Bloco 22
 - [ ] Print `11_tutor` (figura do cap. 6) mostra o "Avançar" na última página: refazer no Windows com o rodapé novo (sem "Avançar", com "Concluir roteiro" no centro).
 - [ ] Opcional no 6.2 (uma frase): depois de concluir, o aplicativo mostra uma mensagem de parabéns e volta à lista de roteiros. O texto atual ("o aluno pode marcar o roteiro como concluído") continua correto sem isso.
-- [ ] Gerar o `.exe` novo (versão 1.7.0 no `gerar_executavel.bat`) e testar com as contas AnaTester/BrunoTester e uma conta com outro nome (tutor não deve chamar ninguém pelo nome).
+- [ ] Gerar o `.exe` novo (versão 1.7.0 já no `gerar_executavel.bat`, 07/12) e testar com as contas AnaTester/BrunoTester e uma conta com outro nome (tutor não deve chamar ninguém pelo nome).
+
+### Verificação de 07/12 (banca em 11/12, 19h)
+- ✅ API no Render respondendo (`/` com status ok; login errado volta 401, então o banco Neon está lendo e gravando).
+- 🟠 Primeiro acesso levou ~37 s: o ping do GitHub Actions está rodando só a cada ~6 h (o GitHub atrasa agendamentos de 10 min). No dia da banca, abrir o app (ou o endereço da API no navegador) uns 5 minutos antes.
+- ✅ Teste local da API (SQLite, usuários de teste): login dos três perfis, roteiros, glossário, progresso, conquistas, turmas, painel e permissão do aluno funcionando.
+- 🔴 `gerar_executavel.bat` usava `>/dev/null` (jeito do Linux); no Windows isso faz o script dizer "Nao encontrei o comando flet" mesmo com o flet instalado → trocado por `>nul`. Versão do executável passou para 1.7.0.
+- `main` igual ao GitHub, sem nada pendente. Falta a tag `v1.7` (depois do merge) e o `.exe` novo.
 
 ### Melhorias opcionais
 - [ ] Dashboard com menos consultas por aluno
