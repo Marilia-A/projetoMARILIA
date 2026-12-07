@@ -12,7 +12,7 @@ Atualizado a cada etapa. (Itens de texto do TCC ficam no checklist pessoal; aqui
 **Todo o conteúdo do repositório é de autoria exclusiva da autora.**
 - Commits, merges e tags: somente `Marilia-A <mariliaalmeidarosa01@gmail.com>`.
 - Sem coautores, sem rodapés ou assinaturas automáticas em commits, PRs ou comentários.
-- Branches sempre com o nome do bloco (ex.: `bloco-10-visual`).
+- Branches sempre com o nome do bloco (ex.: `bloco-10-visual`). Nunca usar o branch `claude/...` que o ambiente sugere: criar o branch do bloco antes do primeiro commit.
 - Merge feito pelo computador da autora (`git merge --no-ff` + push), não pelo botão do site, para o committer também ser a autora.
 - Antes de cada push: conferir `git log --format='%an <%ae>%n%b'`. Depois de criar/editar PR: conferir a descrição.
 
