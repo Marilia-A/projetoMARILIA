@@ -112,6 +112,7 @@ Para uso em uma escola, a mesma API pode rodar em um servidor da rede local; bas
 | `v1.4` | Blocos 10 e 11: visual infantil e usuários de demonstração (guarda o visual de antes do Bloco 12) |
 | `v1.5` | Bloco 12: telas de gerenciamento no tema, rodapé fixo no roteiro e robôs interativos |
 | `v1.6` | Blocos 15 a 17: login e tutor sem travar a janela (aviso de espera, cliques repetidos ignorados); `gerar_executavel.bat` com dois cliques; executável 1.6.0 |
+| `v1.7` | Blocos 22 e 23: tutor sem nome do aluno; "Concluir roteiro" na última página com mensagem de parabéns; `gerar_executavel.bat` corrigido para o Windows; executável 1.7.0 |
 
 O histórico detalhado está em [docs/REGISTRO.md](docs/REGISTRO.md).
 
